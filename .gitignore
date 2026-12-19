@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.env*
+models/
+data/
+logs/
+outputs/
+experiments/
+tmp/
+*.pkl
+*.safetensors
