@@ -21,6 +21,17 @@ python scripts/build_knowledge_base.py
 python scripts/run_api.py
 ```
 
+已下载模型可以通过环境变量传入，例如 Windows PowerShell：
+
+```powershell
+$env:MEDICAL_MODEL_NAME = "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+$env:MEDICAL_MODEL_PATH = "D:\models\DeepSeek-R1-Distill-Qwen-1.5B"
+$env:MEDICAL_QUANTIZATION = "int4"
+python scripts/run_api.py
+```
+
+`MEDICAL_MODEL_PATH` 允许直接复用本机模型文件夹。请将该路径替换为实际模型所在目录。若修改 `MEDICAL_API_PORT`，前后端启动终端需使用相同端口。
+
 另开终端，在项目根目录启动界面：
 
 ```bash

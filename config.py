@@ -4,7 +4,8 @@ import os
 
 # ---- Paths ----
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_NAME = "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+MODEL_NAME = os.environ.get("MEDICAL_MODEL_NAME", "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B")
+MODEL_PATH = os.environ.get("MEDICAL_MODEL_PATH", "").strip()
 MODEL_CACHE_DIR = os.path.join(BASE_DIR, "models")
 DATASET_DIR = os.path.join(BASE_DIR, "data")
 SYNTHETIC_DIR = os.path.join(DATASET_DIR, "synthetic")
@@ -20,11 +21,11 @@ REPETITION_PENALTY = 1.1
 CONTEXT_LENGTH = 4096
 
 # Quantization: "fp16", "int8", "int4", or "none"
-QUANTIZATION = "int4"
+QUANTIZATION = os.environ.get("MEDICAL_QUANTIZATION", "int4")
 
 # ---- API Settings ----
 API_HOST = "127.0.0.1"
-API_PORT = 8000
+API_PORT = int(os.environ.get("MEDICAL_API_PORT", "8000"))
 
 # ---- Experiment Settings ----
 BATCH_SIZES = [1, 4, 8, 16]

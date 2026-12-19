@@ -91,18 +91,19 @@ class ModelManager:
     def _find_model_path(self) -> str:
         """Find the model in local cache or use HF name (auto-download)."""
         import os
-        # Check local directories first (try 7B then 1.5B)
-        for local_name in ["DeepSeek-R1-Distill-Qwen-7B", "DeepSeek-R1-Distill-Qwen-1.5B"]:
-            local_dir = os.path.join(config.MODEL_CACHE_DIR, local_name)
-            if os.path.isdir(local_dir) and os.path.isfile(os.path.join(local_dir, "config.json")):
-                return local_dir
-        # Check HF cache
-        hf_cache = os.path.join(config.MODEL_CACHE_DIR)
-        for root, dirs, files in os.walk(hf_cache):
-            if "config.json" in files and "model.safetensors" in files:
-                return root
-        # Let transformers download from HF Hub
-        logger.info(f"Model not found locally, will download from HuggingFace: {config.MODEL_NAME}")
+        if config.MODEL_PATH:
+            if not os.path.isfile(os.path.join(config.MODEL_PATH, "config.json")):
+                raise FileNotFoundError(f"Configured model folder has no config.json: {config.MODEL_PATH}")
+            return config.MODEL_PATH
+        if os.path.isdir(config.MODEL_NAME):
+            return config.MODEL_NAME
+        # Use only a cache directory matching the configured model name.
+        local_name = config.MODEL_NAME.rsplit("/", 1)[-1]
+        local_dir = os.path.join(config.MODEL_CACHE_DIR, local_name)
+        if os.path.isfile(os.path.join(local_dir, "config.json")):
+            return local_dir
+        # Transformers resolves its own local Hub cache and downloads if needed.
+        logger.info(f"Resolving model from Hugging Face: {config.MODEL_NAME}")
         return config.MODEL_NAME
 
     @property
